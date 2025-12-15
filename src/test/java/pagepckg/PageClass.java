@@ -93,8 +93,9 @@ public void dlogin(){
 	
 	dclogin.click();
 }
+////////Data Driven//////
                        
-public void setvalue (String email, String password) {        ///DATA-DRIVEN///
+public void setvalue (String email, String password) {       
 	dcemail.sendKeys(email);
 	dcpassword.sendKeys(password);
 }
@@ -103,8 +104,9 @@ public void loginbtn() {
 	logbtn.click();
 	}
 
+////////Drop Down////////
 
-public void welcome() {                                    ///DROP-DOWN///
+public void welcome() {                                   
 	 Actions a=new Actions(driver);
 	 a.moveToElement(welcomemenu).click().perform();
 	 a.click(myprofile).perform();
@@ -133,8 +135,9 @@ public void dateofbirth() {
      dcdob.click();
      datePickMethod("June 2010","2");
 }
+///////Date Picker///////
 
-private void datePickMethod(String expmnth, String expdate) {           ///DATE PICKER///
+private void datePickMethod(String expmnth, String expdate) {           
 	while(true)
 	{
 		String month=driver.findElement(By.xpath("//*[@id=\"currM\"]")).getText();
@@ -179,13 +182,17 @@ public void orikkal() throws InterruptedException{
    Thread.sleep(2000);
 	addorikkal.click();
 }
-public void cart() throws InterruptedException {                   ///ADD TO CART///
+////////Add to Cart//////////
+
+public void cart() throws InterruptedException {                   
 	JavascriptExecutor jc= (JavascriptExecutor)driver;
     jc.executeScript("window.scrollBy(0,250)", "");
     Thread.sleep(2000);
 	addcart.click();
 	}
-public void logo() {                                               ///LOGO VERIFICATION///
+//////////Logo Verification//////////
+
+public void logo() {                                              
 	if(dclogo.isDisplayed())
 	{
 		System.out.println("logo is displayed");
@@ -196,7 +203,10 @@ public void logo() {                                               ///LOGO VERIF
 	}
 	dclogo.click();
 }
-public String pagetitle() {                                        ///PAGE TITLE///
+
+/////////////page Title////////////
+
+public String pagetitle() {                                       
 	return driver.getTitle();
 	
 }
